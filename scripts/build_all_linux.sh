@@ -18,7 +18,7 @@
 #   scripts/build_all_linux.sh app             build only MirageQt (assumes renderers are ready)
 #   scripts/build_all_linux.sh scene|video|web build a single named renderer
 #   scripts/build_all_linux.sh package         stage + pack existing artifacts into dist/*.AppImage
-#   scripts/build_all_linux.sh dev             stage existing artifacts into dist/dev (no AppImage or dep bundling)
+#   scripts/build_all_linux.sh dev             full build + stage into dist/dev (no AppImage or dep bundling)
 #   scripts/build_all_linux.sh clean           remove all sub-project build dirs and dist
 #   scripts/build_all_linux.sh -h|--help
 #
@@ -69,7 +69,7 @@ Usage:
   scripts/build_all_linux.sh web             build WebRenderer only
   scripts/build_all_linux.sh steam           build SteamService (SteamKit2) bundle only
   scripts/build_all_linux.sh package         stage + pack existing artifacts into dist/*.AppImage
-  scripts/build_all_linux.sh dev             stage existing artifacts into dist/dev (no AppImage or dep bundling)
+  scripts/build_all_linux.sh dev             full build + stage into dist/dev (no AppImage or dep bundling)
   scripts/build_all_linux.sh clean           remove all sub-project build dirs and dist
   scripts/build_all_linux.sh -h|--help       show this help
 
@@ -669,7 +669,7 @@ case "$TARGET" in
     app)       build_app ;;
     steam)     build_steam_service ;;
     package)   package_linuxdeploy ;;
-    dev)       package_dev ;;
+    dev)       build_renderers; build_app; build_steam_service; package_dev ;;
     clean)     clean_all ;;
     all)       build_renderers; build_app; build_steam_service; [[ "${NO_PACKAGE:-0}" == "1" ]] || package_linuxdeploy ;;
 esac
